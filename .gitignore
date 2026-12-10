@@ -1,0 +1,35 @@
+﻿# Power BI local files
+**/.pbi/
+*.pbix
+*.pbit
+*.pbip.bak
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.secret
+# Local datasets and workbooks
+*.xlsx
+*.xls
+*.csv
+*.parquet
+# Backups and temporary files
+*.bak
+*.tmp
+*.old
+*.log
+~$*
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store

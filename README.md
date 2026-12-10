@@ -1,129 +1,182 @@
-# Reliance Industries 360° Sales & Financial Analytics
+# RIL 360 — Reliance Industries Sales & Financial Analytics
 
-An end-to-end data analytics project focused on Reliance Industries Limited (RIL), developed using SQL Server, Python, Excel, Power BI, and DAX.
+<p align="center"><strong>An end-to-end business intelligence and financial analytics portfolio project</strong><br>SQL Server · Python · Power BI · DAX · Data Quality</p>
 
-The project analyzes financial performance, business KPIs, quarterly trends, stock market performance, valuation metrics, and data quality through a structured data warehouse and an interactive Power BI dashboard.
+<p align="center">
+<img src="https://img.shields.io/badge/Portfolio-Analytics-243B53?style=for-the-badge" alt="Portfolio analytics">
+<img src="https://img.shields.io/badge/BI-Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI">
+<img src="https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+<img src="https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+</p>
 
-## Project Overview
+---
 
-The solution follows a layered analytics architecture:
+## Project overview
 
-- **Data preparation:** Source data validation and preparation.
-- **ETL:** Python-based data loading and processing.
-- **Data warehouse:** SQL Server staging, dimension, fact, and mart layers.
-- **Reporting:** SQL reporting views and a Power BI semantic model.
-- **Visualization:** Interactive seven-page Power BI dashboard.
-- **Validation:** SQL-based data quality checks and analytical validation.
+RIL 360 is an independent analytics project focused on Reliance Industries Limited (RIL). It brings together company financial performance, quarterly operating indicators, business-segment KPIs, market performance, valuation metrics, earnings events, and data-quality checks.
 
-## Dashboard Pages
+The full development workflow spans source preparation, Python processing, a SQL Server analytical warehouse, reporting views, a Power BI semantic model, and an interactive seven-page report.
 
-1. Executive Overview
-2. Annual Financial Performance
-3. Quarterly Performance & Segment Analysis
-4. Business KPI Deep Dive
-5. Stock Market Performance
-6. Valuation & Earnings Events
-7. Data Quality & Methodology
+> **Current public-release status:** This repository contains selected reviewed code and setup documentation. The full PBIP/PBIX report, semantic model, source datasets, and certain visual/theme resources are not included while redistribution rights and public-data exposure are reviewed. The Power BI report is not yet publicly hosted.
 
-## Technology Stack
+## What the analysis covers
 
-- Microsoft SQL Server
-- Python
-- Microsoft Excel
-- Power BI Desktop
-- Power BI Project (PBIP)
-- DAX
-- Power Query
+- Annual financial performance and multi-year trends.
+- Quarterly company performance and segment analysis.
+- Business KPI comparisons across operating groups.
+- Monthly share-price performance and market context.
+- Valuation trends and earnings-event context.
+- Data validation, source traceability, and methodology.
 
-## Public Repository Contents
+## Power BI report — seven pages
 
-This initial code release contains:
+| # | Page | Analytical focus |
+|---:|---|---|
+| 1 | Executive Overview | High-level company performance |
+| 2 | Annual Financial Performance | Long-term financial trends |
+| 3 | Quarterly Performance & Segment Analysis | Quarterly results and segment movement |
+| 4 | Business KPI Deep Dive | Operating indicators across business groups |
+| 5 | Stock Market Performance | Share-price history and market context |
+| 6 | Valuation & Earnings Events | Valuation measures and event context |
+| 7 | Data Quality & Methodology | Validation, source context, and definitions |
 
-- Two SQL scripts: initial SQL architecture/core table definitions and an annual geography schema patch.
-- Python SQL Server connection test, sanitized configuration template, and requirements file.
-- Configurable SQL Server connection parameters.
-- Project overview and setup documentation.
+The report was developed and locally validated in Power BI Desktop. Screenshots and a public interactive link will be added after the publication review.
 
-The Power BI PBIP report, semantic model, and referenced Fluent2 theme resource are temporarily excluded from this initial release pending verification of redistribution rights. They remain part of the separate development project.
+## Solution architecture
 
-The SQL scripts are limited schema/setup components. They are not a complete database installation, data-loading, or reporting-view deployment package. They have not been executed as part of this public-release preparation.
+```text
+Authorized source material
+          |
+          v
+Source preparation & validation
+          |
+          v
+Python processing / staging
+          |
+          v
+SQL Server — RIL360
+  +-- stg  : staging layer
+  +-- dw   : dimensions and facts
+  +-- mart : reporting views
+          |
+          v
+Power BI semantic model
+          |
+          v
+Seven-page interactive report
+          |
+          v
+Business analysis & data-quality review
+```
 
-The included Python connection test performs a read-only SQL query. Data-loading scripts are not included in this release candidate.
+This is the logical architecture of the full project. The public repository is a selected code release, not a complete one-command deployment package.
 
-## Dataset Availability and Reproducibility
+## Technology
 
-The project was developed and locally validated using financial, business KPI, market, and valuation datasets.
+| Area | Technology | Purpose |
+|---|---|---|
+| Database | Microsoft SQL Server | Warehouse and analytical data layer |
+| Processing | Python | Data preparation and ETL workflows |
+| Connectivity | pyodbc / Microsoft ODBC Driver | Python-to-SQL Server connectivity |
+| BI | Power BI Desktop | Interactive report authoring |
+| Semantic layer | DAX and Power Query | Measures and transformations |
+| Version control | Git and GitHub | Source control and documentation |
 
-The underlying raw, intermediate, and validated datasets are **not included in this public repository**.
+## Repository structure
 
-Certain source datasets may be subject to third-party ownership, licensing, or redistribution restrictions. They are therefore kept outside the public repository unless the necessary permissions for redistribution are confirmed.
+```text
+RIL-360-Sales-Analytics/
+├── README.md
+├── .gitignore
+├── 01_Documentation/
+│   ├── Architecture.md
+│   ├── Data_Sources_and_Licensing.md
+│   ├── Dashboard_Guide.md
+│   ├── Methodology.md
+│   └── Reproduction_Guide.md
+├── 04_SQL/
+│   └── 01_Architecture/
+│       ├── RIL_360_Phase4_1_Geography_Patch.sql
+│       └── RIL_360_Phase4_1_SQL_Architecture_v2_UnicodeCorrected.sql
+├── 05_Previews/
+│   └── README.md
+└── 06_Python/
+    └── 03_Staging_Load/
+        ├── 01_test_ril360_connection_v2.py
+        ├── ril360_loader_config.py
+        └── RIL_360_Phase4_2_requirements.txt
+```
 
-The purpose of this repository is to make the analytical implementation and reporting structure transparent and reviewable.
+The folder numbering reflects the wider development workflow. The public repository contains selected components only; it is not a complete deployment package.
 
-To reproduce the complete analytical results, users must obtain the relevant datasets through authorized sources and configure their own SQL Server environment.
+## Public-release and data policy
 
-The absence of datasets from this repository does not mean that the analytical implementation was not developed or validated. The project was developed and tested locally using the datasets available in the development environment.
+The repository intentionally excludes raw, intermediate, and validated datasets; populated database exports; credentials and local settings; the PBIP/PBIX report and semantic model pending review; third-party visual/theme resources until redistribution terms are confirmed; and private development backups.
 
-## Local Setup
+Public accessibility of a source does not automatically grant permission to redistribute its contents or republish derived datasets. Sources and assets will be added only after the relevant rights and disclosure checks are complete.
+
+This is an independent educational and portfolio project. It is not affiliated with, endorsed by, or an official publication of Reliance Industries Limited.
+
+## Local setup
 
 ### Requirements
 
-- Microsoft SQL Server.
-- Power BI Desktop.
-- Python.
+- Windows and Microsoft SQL Server for the local database workflow.
 - Microsoft ODBC Driver 17 or 18 for SQL Server.
-- Authorized source datasets, if reproducing the complete analytical results.
+- Python 3 and Git.
+- Power BI Desktop, if working with the separately maintained report project.
 
-### SQL Server setup
-
-The included SQL scripts are under `04_SQL/01_Architecture/`.
-
-Review both scripts before execution. The initial architecture script can create the `RIL360` database if it does not exist and creates core schemas and tables. The geography patch adds geography-related objects.
-
-Run scripts only against an intended development or test SQL Server instance, in the appropriate order, and only with the required permissions. Back up any existing target database before making schema changes.
-
-These scripts alone do not create the complete populated warehouse or all reporting views required to reproduce the dashboard.
-
-### Test the SQL Server connection
-
-Open PowerShell in the `06_Python/03_Staging_Load/` folder.
-
-Install requirements:
+### 1. Clone the repository
 
 ```powershell
-python -m pip install -r RIL_360_Phase4_2_requirements.txt
+git clone https://github.com/SiddarthThota/RIL-360-Sales-Analytics.git
+Set-Location RIL-360-Sales-Analytics
 ```
 
-Set your SQL Server instance for the current PowerShell session:
+### 2. Install Python connection-test dependencies
+
+```powershell
+python -m pip install -r .\06_Python\03_Staging_Load\RIL_360_Phase4_2_requirements.txt
+```
+
+### 3. Set the SQL Server connection for this PowerShell session
 
 ```powershell
 $env:RIL360_SQL_SERVER = "localhost"
 $env:RIL360_DATABASE = "RIL360"
 ```
 
-Replace `localhost` with your own SQL Server instance if necessary. Then run:
+Change these values to match your SQL Server instance and database.
+
+### 4. Run the read-only connection test
 
 ```powershell
-python .\01_test_ril360_connection_v2.py
+python .\06_Python\03_Staging_Load\01_test_ril360_connection_v2.py
 ```
 
-The test uses Windows integrated authentication and performs a read-only query to check the connected server and database. The configuration template contains no stored username or password.
+The test checks connectivity and performs a read-only query. The configuration template stores no username or password.
 
-The connection string enables encryption and uses `TrustServerCertificate=yes`, which skips certificate validation. Review this setting and configure certificate validation appropriately for production environments.
+### Important limitations
 
+- The included SQL scripts are selected architecture/schema components, not a complete populated database installation.
+- They do not include all data-loading scripts or every reporting view required to reproduce the report.
+- The Python configuration is a safe template; full data-loader implementation files are not included in this public release.
+- Reproduction requires authorized source data and the corresponding full development workflow.
+- Review SQL scripts before execution; use a development/test database and back up any existing target database before schema changes.
 
+## Project documentation
 
-## Project Status
-
-- Seven-page Power BI dashboard developed.
-- SQL Server data warehouse and reporting architecture implemented.
-- Python-based ETL workflows developed in the full project; data-loading scripts are excluded from this release candidate.
-- Semantic model and DAX measures developed.
-- Local report and data validation completed.
-- Public dataset redistribution and licensing review remains separate from the code release.
+- [Architecture](01_Documentation/Architecture.md)
+- [Data sources and licensing](01_Documentation/Data_Sources_and_Licensing.md)
+- [Dashboard guide](01_Documentation/Dashboard_Guide.md)
+- [Methodology](01_Documentation/Methodology.md)
+- [Reproduction guide](01_Documentation/Reproduction_Guide.md)
+- [Dashboard preview images](05_Previews/README.md)
 
 ## Disclaimer
 
-This is an independent educational and analytical project. It is not affiliated with, endorsed by, or an official publication of Reliance Industries Limited.
+This project is for educational and portfolio demonstration purposes only. It is not investment research or a recommendation to buy or sell securities, and it is not an official statement by Reliance Industries Limited. Interpret financial and market figures with their source dates, definitions, and limitations in mind.
 
-The analysis is for educational and portfolio demonstration purposes only and should not be interpreted as investment advice.
+---
+
+<p align="center"><sub>RIL 360 · Independent Sales & Financial Analytics Portfolio Project</sub></p>

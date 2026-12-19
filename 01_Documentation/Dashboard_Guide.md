@@ -1,7 +1,14 @@
 # RIL 360 — Power BI Dashboard Guide
 
 ## Report status
-The full Power BI report was developed and locally validated in Power BI Desktop. It is not currently published as a public Power BI Service report. No public dashboard URL is available yet.
+
+The seven-page Power BI report has been developed and validated locally in Power BI Desktop.
+
+A separate synthetic demonstration environment has also been created and connected to SQL Server. The report successfully displays sample financial and analytical visuals using independently generated illustrative data.
+
+**Important:** Synthetic demonstration values are not actual Reliance Industries results. The original analytical project and its source data remain separate.
+
+The report is not yet published as a public Power BI Service report. Public release remains subject to semantic-model, data-exposure, source-licensing, and visual-resource reviews.
 
 ## Report pages
 
@@ -15,13 +22,31 @@ The full Power BI report was developed and locally validated in Power BI Desktop
 | Valuation & Earnings Events | Valuation measures and event context |
 | Data Quality & Methodology | Validation status, source context, and definitions |
 
-## Public access checklist
-- Verify redistribution rights for every source and derived dataset.
-- Inspect all model tables and columns, including hidden fields.
-- Check measures, drill-through pages, tooltips, filters, and export behavior.
-- Remove local paths, credentials, and machine-specific connection details.
-- Confirm theme and visual-resource redistribution rights.
-- Confirm tenant permission for the intended publication method.
-- Test the published report as an anonymous viewer.
+## Technical implementation
 
-Screenshots will be added after visual review and approval. Do not use previews containing restricted data or private configuration.
+- Power BI report with seven pages.
+- SQL Server analytical database connection.
+- 19 model tables.
+- 38 model relationships.
+- 27 DAX measures.
+- Power Query data connectivity and transformations.
+- Separate synthetic SQL database for public demonstration testing.
+
+## Public access checklist
+
+Before publishing the report:
+
+- Verify redistribution rights for every source and derived dataset.
+- Ensure synthetic demonstration data is clearly labelled on relevant report pages.
+- Inspect all model tables and columns, including hidden fields.
+- Review measures, drill-through pages, tooltips, filters, and export behaviour.
+- Remove local paths, credentials, and machine-specific connection settings.
+- Confirm theme and visual-resource redistribution rights.
+- Review Power BI tenant permissions and publication method.
+- Test the published report as an anonymous viewer, if applicable.
+
+## Publication policy
+
+The original analytical report and its underlying source data must not be exposed through an unrestricted public link without completing the necessary reviews.
+
+Screenshots and public demonstration resources will be added only after visual review and publication approval.

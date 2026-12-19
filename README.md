@@ -19,6 +19,20 @@ The full development workflow spans source preparation, Python processing, a SQL
 
 > **Current public-release status:** This repository contains selected reviewed code and setup documentation. The full PBIP/PBIX report, semantic model, source datasets, and certain visual/theme resources are not included while redistribution rights and public-data exposure are reviewed. The Power BI report is not yet publicly hosted.
 
+## Data and Public Demonstration
+
+This project was developed using publicly available Reliance Industries financial disclosures, quarterly results, business-segment information, and historical market data.
+
+The development workflow included data preparation, SQL Server data modelling, Python-based processing, and Power BI dashboard development.
+
+**Important — Public Demo Data:** The public Power BI demonstration uses independently generated synthetic data. These values are illustrative and do not represent actual Reliance Industries or NIFTY 50 performance.
+
+A separate synthetic database was created to demonstrate the dashboard without publicly redistributing third-party datasets whose redistribution permissions have not been confirmed.
+
+The demonstration showcases the dashboard design, data model, relationships, DAX measures, KPIs, filters, and analytical approach.
+
+The original research data and synthetic demonstration data are maintained separately. Synthetic figures must not be interpreted as actual company results.
+
 ## What the analysis covers
 
 - Annual financial performance and multi-year trends.

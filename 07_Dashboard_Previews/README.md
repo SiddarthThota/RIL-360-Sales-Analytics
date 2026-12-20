@@ -1,14 +1,32 @@
-﻿# RIL 360 Dashboard Gallery
+﻿# RIL 360 - Power BI Dashboard Gallery
 
-This folder is reserved for the seven Power BI dashboard previews.
+Seven-page Power BI report.
 
-1. Executive Overview
-2. Annual Financial Performance
-3. Stock Market Performance
-4. Quarterly Performance and Segment Analysis
-5. Business KPI Deep Dive
-6. Valuation and Earnings Events
-7. Data Quality and Methodology
+## 1. Executive Overview
+![Executive Overview][executive]
 
-Publication is subject to source-data, derived-output and visual-asset
-redistribution permissions. Do not publish restricted screenshots.
+## 2. Annual Financial Performance
+![Annual Financial Performance][annual]
+
+## 3. Stock Market Performance
+![Stock Market Performance][market]
+
+## 4. Quarterly Performance and Segment Analysis
+![Quarterly Performance and Segment Analysis][quarterly]
+
+## 5. Business KPI Deep Dive
+![Business KPI Deep Dive][business]
+
+## 6. Valuation and Earnings Events
+![Valuation and Earnings Events][valuation]
+
+## 7. Data Quality and Methodology
+![Data Quality and Methodology][quality]
+
+[executive]: Executive_Overview.png
+[annual]: Annual_Financial_Performance.png
+[market]: Stock_Market_Performance.png
+[quarterly]: Quarterly_Performance_Segment_Analysis.png
+[business]: Business_KPI_Deep_Dive.png
+[valuation]: Valuation_Earnings_Events.png
+[quality]: Data_Quality_Methodology.png

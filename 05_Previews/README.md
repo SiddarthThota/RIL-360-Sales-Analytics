@@ -1,32 +1,21 @@
-﻿# RIL 360 – Power BI Dashboard Previews
+# RIL 360 — Public Dashboard Previews
 
-This folder contains seven screenshots of the RIL 360 Power BI public demonstration dashboard.
+## Current status
 
-## Dashboard Pages
+The previous screenshots in this folder represented a separate synthetic demonstration. They must not be presented as screenshots of the original Reliance analytical report.
 
-| No. | Report Page | Preview File |
-|---:|---|---|
-| 1 | Executive Overview | `01_Executive_Overview.png` |
-| 2 | Annual Financial Performance | `02_Annual_Financial_Performance.png` |
-| 3 | Stock Market Performance | `03_Stock_Market_Performance.png` |
-| 4 | Quarterly Performance & Segment Analysis | `04_Quarterly_Performance_Segment_Analysis.png` |
-| 5 | Business KPI Deep Dive | `05_Business_KPI_Deep_Dive.png` |
-| 6 | Valuation & Earnings Events | `06_Valuation_Earnings_Events.png` |
-| 7 | Data Quality & Methodology | `07_Data_Quality_Methodology.png` |
+As part of the repository restructure, synthetic-demo screenshots are being removed from the primary public preview area. No original-data screenshots are included at this stage.
 
-## Demonstration Data Notice
+## Future preview policy
 
-These previews belong to the synthetic public demonstration. The displayed values are independently generated illustrative data and do not represent actual Reliance Industries or NIFTY 50 performance.
+Original-report screenshots may be added only after:
+- The visual has been reconciled with the original report and SQL results.
+- The displayed data and any derived representation are cleared for the intended public use.
+- Sensitive fields, connection details, local paths, and private information are excluded.
+- The image is accurately captioned with its report page and data context.
 
-The original analytical project and its source datasets are maintained separately.
-
-## Review Status
-
-- Seven dashboard pages captured.
-- Synthetic demonstration screenshots prepared.
-- Dashboard layouts reviewed locally.
-- Public screenshot release is subject to a final visual and data-exposure review.
+Until then, this folder intentionally contains documentation only. The seven-page report structure is documented in `01_Documentation/Dashboard_Guide.md`.
 
 ## Disclaimer
 
-RIL 360 is an independent educational portfolio project and is not affiliated with or endorsed by Reliance Industries Limited.
+RIL 360 is an independent educational and portfolio project. It is not affiliated with or endorsed by Reliance Industries Limited.

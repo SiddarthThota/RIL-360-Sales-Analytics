@@ -12,13 +12,14 @@ Purpose: Warehouse design only. No production data loads in this module.
 -- ============================================================================
 IF DB_ID(N'RIL360') IS NULL
 BEGIN
-    CREATE DATABASE RIL360;
+    THROW 50000,
+        'Database RIL360 does not exist. Create it explicitly before running this schema script.',
+        1;
 END
 GO
 
 USE RIL360;
 GO
-
 -- ============================================================================
 -- 0. DATABASE / SCHEMA ORGANISATION
 -- ============================================================================

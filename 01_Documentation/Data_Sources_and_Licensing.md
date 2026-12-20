@@ -1,96 +1,54 @@
-﻿# Data Sources, Provenance, and Licensing
+# Data Sources, Provenance, and Licensing
 
 ## Project data overview
 
-RIL 360 combines company financial disclosures, quarterly operating indicators, business-segment KPIs, historical market observations, and a NIFTY 50 benchmark for analytical comparison.
+The original RIL 360 analytical work includes annual financial disclosures, quarterly operating indicators, business-segment information, valuation measures, earnings-event context, and monthly market observations.
 
-The market-performance analysis currently covers **April 2021 to June 2026**, representing 63 monthly observations for Reliance Industries and 63 monthly observations for the NIFTY 50 benchmark.
+The original project maintains source identifiers and source metadata in its SQL Server model. The source register and applicable terms must be checked before any dataset, derived output, screenshot, or interactive representation is made public.
 
-## Market-data coverage
+## Source categories
 
-| Dataset | Source IDs | Period | Records | Source type |
-|---|---|---|---:|---|
-| Reliance monthly market data | SPA_RIL_2021 to SPA_RIL_2026 | Apr 2021–Jun 2026 | 63 | Secondary |
-| NIFTY 50 monthly benchmark | AMS_NSEI_HIST_RETURNS | Apr 2021–Jun 2026 | 63 | Secondary |
-
-Reliance monthly record distribution:
-
-| Year | Monthly records |
-|---|---:|
-| 2021 (April–December) | 9 |
-| 2022 | 12 |
-| 2023 | 12 |
-| 2024 | 12 |
-| 2025 | 12 |
-| 2026 (January–June) | 6 |
-| **Total** | **63** |
-
-The SQL staging and warehouse checks returned matching Reliance record counts and date coverage. The warehouse also contains 63 NIFTY 50 observations over the same period.
-
-These checks establish record counts and date coverage; they do not independently certify the accuracy of every market observation.
-
-## Source register and provenance
-
-| Source | Use in project | Provenance |
+| Source category | Intended analytical use | Review requirement |
 |---|---|---|
-| Reliance Industries annual reports and financial highlights | Annual financial analysis | Primary company disclosures |
-| Reliance quarterly results and presentations | Quarterly and segment analysis | Primary company disclosures |
-| Reliance earnings announcements | Earnings-event context | Primary company disclosures |
-| StockPriceArchive | Historical Reliance monthly prices | Secondary compiled series referencing BSE/NSE |
-| Amsflow historical returns | NIFTY 50 monthly benchmark | Secondary source |
-| NSE historical price-and-volume page | Primary-source reference for market data | NSE India |
+| Reliance Industries annual reports and financial highlights | Annual financial analysis | Attribute the source and review document/data-use terms |
+| Reliance quarterly results and presentations | Quarterly and segment analysis | Attribute the source and verify period/metric definitions |
+| Reliance earnings announcements | Earnings-event context | Attribute the source and verify event dates and definitions |
+| StockPriceArchive | Historical Reliance market observations | Permission clarification was requested; public use remains on hold pending confirmation |
+| Amsflow historical returns | NIFTY 50 benchmark observations | Published terms were previously identified as CC BY-NC-ND; do not redistribute or publish derived representations unless the intended use is permitted or written permission is obtained |
+| NSE historical price-and-volume resources | Primary-source market reference | Review applicable NSE terms; do not assume unrestricted redistribution |
+| Fluent2 Power BI theme resource | Report styling | Redistribution rights have not been confirmed; do not include the resource until reviewed |
 
-### Market-data source references
+## Provenance principles
 
-- StockPriceArchive: https://stockpricearchive.com/yearly-data/RELIANCE/
-- Amsflow NIFTY 50 historical returns: https://amsflow.com/data-reports/historical-returns/NSEI
-- NSE historical price and volume data: https://www.nseindia.com/historical/price-and-volume-data-per-security
-- Reliance financial reporting: https://www.ril.com/investors/financial-reporting
+For every source, record where available:
+- Publisher or source name.
+- Source URL and document title.
+- Reporting period and publication date.
+- Retrieval date.
+- Source identifier and page/table reference.
+- Unit and definition used.
+- Transformations, adjustments, and calculation conventions.
+- Applicable licence or terms and publication-review status.
 
-## Licensing and publication status
+Source-key referential integrity confirms that a fact row points to a source-dimension key; it does not independently verify the source's accuracy, accessibility, or redistribution rights.
 
-Public accessibility of a webpage or dataset does not automatically grant permission to redistribute its data or publish derived representations.
+## Publication boundary
 
-| Source or asset | Current status | Publication treatment |
-|---|---|---|
-| Amsflow NIFTY 50 data | Published terms identify CC BY-NC-ND restrictions | Do not redistribute or publish interactive data representations unless permitted or written permission is obtained |
-| StockPriceArchive Reliance data | Permission clarification requested; response pending | Keep public data use on hold pending confirmation |
-| NSE historical data | Primary-source reference identified; applicable data-use terms still require review | Do not assume unrestricted redistribution |
-| Reliance company disclosures | Official primary sources identified | Attribute sources and review applicable document terms |
-| Fluent2 Power BI theme resource | Specific redistribution rights not confirmed | Keep the theme resource out of the public release pending review |
+Public accessibility of a webpage or dataset does not automatically grant permission to redistribute its data or derived representations.
 
-The project does not include raw, intermediate, or validated source datasets in the public GitHub repository.
+Until the relevant rights are confirmed:
+1. Keep raw, intermediate, and validated research datasets out of the public repository.
+2. Do not publish populated database backups or extracts.
+3. Do not publish screenshots or detailed derived values where source terms may restrict that use.
+4. Keep private connection settings, credentials, local paths, and personal information out of the repository.
+5. Use an appropriately licensed alternative or obtain permission for any source that cannot be used in the intended public portfolio.
+6. Review the Power BI semantic model and export behaviour before any public report sharing.
 
-If a source does not permit redistribution or the intended public dashboard use, an appropriately licensed alternative must be used for the public version. The private development analysis may retain its documented source history.
+## Current status
 
-## Data preparation and analytical conventions
+The original project is the primary analytical project. Some third-party market-data permissions and asset rights remain unconfirmed. This repository therefore publishes selected reviewed code and documentation rather than the original source datasets or complete report deployment package.
 
-The project uses a staging and warehouse workflow:
-
-- `stg.ril_market_monthly` stores monthly Reliance market observations and source metadata.
-- `dw.fact_market_monthly` stores the corresponding warehouse observations, including date keys, security keys, returns, data flags, and source keys.
-- `dw.dim_source` maintains source identifiers and provenance information.
-
-The project distinguishes reported returns from calculated month-over-month returns. Source notes and data flags are retained to support traceability and review.
-
-## Publication rules
-
-1. Keep raw, intermediate, and validated workbooks out of the public repository unless redistribution rights are confirmed.
-2. Record source name, publisher, URL, reporting period, and applicable terms.
-3. Distinguish official company disclosures from secondary data compilations.
-4. Document adjustments, transformations, and calculation conventions.
-5. Do not publish credentials, local paths, confidential information, or personal data.
-6. Review the complete Power BI semantic model before enabling anonymous/public report access.
-7. Do not treat hidden fields or summarized visual exports as data-security controls.
-8. Obtain permission or use appropriately licensed alternatives where required.
-
-## Current public-release status
-
-The GitHub repository contains selected reviewed code and documentation, not the complete populated database or report deployment package.
-
-The Power BI report has seven locally validated pages. Public dashboard hosting remains pending data-rights, model-exposure, theme-resource, and publication-permission checks.
-
-This document records the source coverage and review status established during project validation. Update it when permissions are confirmed or sources are replaced.
+Update this register only when permission evidence, source terms, or source selection changes. Do not describe an item as cleared unless the intended publication use has actually been reviewed.
 
 ## Disclaimer
 

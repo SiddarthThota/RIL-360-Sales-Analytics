@@ -1,9 +1,13 @@
 # RIL 360 — Reproduction and Setup Guide
 
-## Scope
-The initial public repository provides selected SQL architecture files and Python connectivity utilities. It does not contain the full datasets, populated database, complete ETL implementation, or Power BI report project. Cloning this repository alone will not reproduce the final dashboard.
+## Scope and limitations
+
+This public repository contains selected SQL architecture material, Python connectivity utilities, and documentation. It does not contain the original source datasets, populated database, complete ETL implementation, all reporting views, or the complete Power BI project.
+
+Cloning this repository alone will not reproduce the original RIL 360 report.
 
 ## Prerequisites
+
 - Windows.
 - Microsoft SQL Server.
 - Microsoft ODBC Driver 17 or 18 for SQL Server.
@@ -21,10 +25,12 @@ $env:RIL360_DATABASE = "RIL360"
 python .\06_Python\03_Staging_Load\01_test_ril360_connection_v2.py
 ```
 
-The connection test is read-only. Set the environment variables to match your own SQL Server environment.
+The connection test is read-only. Set the environment variables to match your own SQL Server environment. Do not commit credentials or machine-specific connection settings.
 
 ## SQL scripts
-The scripts under `04_SQL/01_Architecture/` are selected architecture/schema components. Read them before execution. Use a disposable development/test database and back up any existing target database before making schema changes.
+
+The scripts under `04_SQL/01_Architecture/` are selected architecture/schema components. Review the full script before execution. Use an isolated development database and take appropriate backups before running any schema-changing statements.
 
 ## Full reproduction
-A complete reproduction requires authorized source datasets and the full ETL, warehouse, reporting-view, and Power BI artifacts. These are intentionally not included in the initial public release pending review.
+
+A complete reproduction requires the original project artifacts and source datasets that the user is authorized to use, plus the complete ETL, warehouse, reporting-view, and Power BI workflows. These are intentionally not included in this public repository pending source-rights and publication review.

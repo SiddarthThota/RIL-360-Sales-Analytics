@@ -1,259 +1,148 @@
 ﻿# RIL 360 — Reliance Industries Sales & Financial Analytics
 
-<p align="center">
-<strong>An end-to-end business intelligence and financial analytics portfolio project</strong><br>
-SQL Server · Python · Power BI · DAX · Data Quality
-</p>
+**An end-to-end business intelligence and financial analytics project built with SQL Server, Python, Power BI, Power Query, and DAX.**
 
-<p align="center">
-<img src="https://img.shields.io/badge/Portfolio-Analytics-243B53?style=for-the-badge" alt="Portfolio analytics">
-<img src="https://img.shields.io/badge/BI-Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI">
-<img src="https://img.shields.io/badge/Database-SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
-<img src="https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-</p>
+> **Project direction:** The original RIL 360 analytical project is the primary project. The public repository documents its architecture, analytical workflow, validation approach, and approved portfolio materials. It does not contain the original populated database or source datasets.
 
----
+## Overview
 
-## Project Overview
+RIL 360 is an independent analytics project focused on organizing and examining Reliance Industries-related financial, operating, segment, valuation, and market information. The original working environment uses SQL Server as its data platform, Python for selected preparation and connectivity workflows, and Power BI for semantic modelling and reporting.
 
-RIL 360 is an independent business intelligence and financial analytics project focused on Reliance Industries Limited (RIL).
+The project is designed to demonstrate an end-to-end analytics workflow:
 
-The project explores how financial, operational, business-segment, and market information can be organized and analyzed to support business understanding and decision-making.
+1. Identify and document source material and reporting periods.
+2. Prepare and validate structured data.
+3. Load and organize data in SQL Server staging, warehouse, and reporting layers.
+4. Build a Power BI semantic model with dimensions, facts, relationships, and DAX measures.
+5. Analyze annual financial performance, quarterly business KPIs, segments, market context, and valuation.
+6. Document data-quality checks, limitations, and evidence behind business interpretations.
 
-The development workflow covers data preparation, Python processing, SQL Server data modelling, analytical queries, Power BI reporting, DAX measures, and data-quality checks.
+## Original project scope
 
-## Data and Public Demonstration
+The original Power BI report definition contains seven pages:
 
-The original analytical work involved researching publicly available Reliance Industries financial reports, quarterly results, business-segment information, and historical market data.
-
-Because some third-party data redistribution permissions have not been confirmed, the public dashboard demonstration uses independently generated synthetic data.
-
-**Important:** The synthetic values are illustrative examples. They do not represent actual Reliance Industries or NIFTY 50 financial or market performance.
-
-The synthetic dataset was generated independently using programmed rules and sample business scenarios. It was loaded into a separate SQL Server demonstration database and connected to the Power BI report.
-
-This allowed the dashboard structure and technical implementation to be demonstrated without publicly redistributing restricted source datasets.
-
-The demonstration showcases:
-- Data modelling and table relationships.
-- SQL Server integration.
-- DAX measures and calculated KPIs.
-- Interactive filters and report navigation.
-- Financial and operational trend visualizations.
-- Data-quality and methodology reporting.
-
-The original research work and synthetic demonstration environment are maintained separately.
-
-## What the Project Covers
-
-- Annual financial performance and multi-year trends.
-- Quarterly company performance and segment analysis.
-- Business KPI comparisons across operating groups.
-- Monthly share-price and market-context analysis.
-- Valuation trends and earnings-event context.
-- Data validation, source traceability, and methodology.
-
-## Power BI Dashboard — Seven Pages
-
-The report contains seven analytical pages:
-
-| No. | Dashboard Page | Analytical Focus |
-|---:|---|---|
-| 1 | Executive Overview | High-level financial and business overview |
-| 2 | Annual Financial Performance | Annual financial trends and comparisons |
-| 3 | Stock Market Performance | Market trends and benchmark analysis |
-| 4 | Quarterly Performance & Segment Analysis | Quarterly results and segment performance |
-| 5 | Business KPI Deep Dive | Business-level operating indicators |
-| 6 | Valuation & Earnings Events | Valuation metrics and event context |
-| 7 | Data Quality & Methodology | Data validation and source information |
-
-### Dashboard Preview Screenshots
-
-All seven screenshots are available in the [`05_Previews`](05_Previews/README.md) folder.
-
-| Dashboard Page | Preview |
+| Page | Analytical focus |
 |---|---|
-| Executive Overview | [View Screenshot](05_Previews/01_Executive_Overview.png) |
-| Annual Financial Performance | [View Screenshot](05_Previews/02_Annual_Financial_Performance.png) |
-| Stock Market Performance | [View Screenshot](05_Previews/03_Stock_Market_Performance.png) |
-| Quarterly Performance & Segment Analysis | [View Screenshot](05_Previews/04_Quarterly_Performance_Segment_Analysis.png) |
-| Business KPI Deep Dive | [View Screenshot](05_Previews/05_Business_KPI_Deep_Dive.png) |
-| Valuation & Earnings Events | [View Screenshot](05_Previews/06_Valuation_Earnings_Events.png) |
-| Data Quality & Methodology | [View Screenshot](05_Previews/07_Data_Quality_Methodology.png) |
+| Executive Overview | High-level financial and operating context |
+| Annual Financial Performance | Multi-year financial performance |
+| Stock Market Performance | Monthly market history and benchmark context |
+| Quarterly Performance & Segment Analysis | Quarterly and segment-level analysis |
+| Business KPI Deep Dive | Operating indicators by business and metric |
+| Valuation & Earnings Events | Valuation indicators and event context |
+| Data Quality & Methodology | Source traceability, validation, and definitions |
 
-**Dashboard access:** The report was developed and tested locally in Power BI Desktop. A public interactive Power BI link is not currently available. The screenshots provide a visual demonstration of the report.
+### Model inventory — inspected, not a claim of full visual validation
 
-**Screenshot data notice:** All displayed demonstration values are synthetic and illustrative, not actual Reliance Industries or NIFTY 50 results.
+The latest static TMDL inspection identified:
+- 19 semantic-model table definitions (9 `dw` tables and 10 `mart` tables).
+- 35 relationship definitions in the inspected TMDL file.
+- 24 DAX measure declarations, including two debug measures.
+- Seven report page definitions.
 
-## Solution Architecture
+These are static definition counts. They should not be interpreted as proof that every relationship, measure, or visual has passed runtime validation. Earlier project notes and portfolio drafts used different counts; the latest inspection counts above supersede those earlier draft figures pending reconciliation.
 
-```text
-Research and authorized source material
-                 |
-                 v
-       Data preparation
-                 |
-                 v
-       Python processing
-                 |
-                 v
-       SQL Server database
-       +-- stg: staging layer
-       +-- dw : dimensions and facts
-       +-- mart: analytical reporting layer
-                 |
-                 v
-       Power BI semantic model
-                 |
-                 v
-       DAX measures and KPIs
-                 |
-                 v
-       Seven-page dashboard
-                 |
-                 v
-       Business analysis and
-       data-quality validation
-```
+## Analytical work completed to date
 
-The public demonstration uses a separate synthetic SQL Server database. It is not connected to or populated with the original research datasets.
+The original SQL Server database has undergone initial read-only checks, including:
+- Annual financial record completeness checks.
+- Duplicate-grain checks for selected annual, quarterly KPI, valuation, and monthly market datasets.
+- Basic OHLC logical checks for monthly market records.
+- KPI source-key referential checks.
+- Review of reported and undisclosed quarterly KPI observations.
+- Initial annual financial trend and ratio comparisons.
 
-## Technical Implementation
+Initial analyses have examined reported quarterly business indicators and ten annual financial summary periods. Detailed annual financial-statement line extracts currently cover FY2021-22 through FY2025-26. Findings remain subject to source-document, definition, comparability, and licensing review before publication.
 
-| Area | Technology | Purpose |
+## Technology
+
+| Layer | Technology | Role |
 |---|---|---|
-| Database | Microsoft SQL Server | Data storage and analytical modelling |
-| Data Processing | Python | Data preparation and processing workflows |
-| Connectivity | pyodbc and ODBC Driver | Python-to-SQL Server connection |
-| Business Intelligence | Power BI Desktop | Interactive dashboard development |
-| Data Transformation | Power Query | Data cleaning and transformation |
-| Calculations | DAX | Measures and business KPIs |
-| Version Control | Git and GitHub | Code management and project documentation |
+| Data platform | Microsoft SQL Server | Staging, warehouse, and reporting objects |
+| Preparation | Python | Selected preparation and database connectivity workflows |
+| Transformation | Power Query | Power BI data ingestion and transformation |
+| Semantic model | Power BI | Relationships and analytical model |
+| Calculations | DAX | Measures and KPI calculations |
+| Version control | Git and GitHub | Reviewed code and documentation |
 
-### Dashboard Model Summary
-
-- 7 report pages.
-- 19 model tables.
-- 38 model relationships.
-- 27 DAX measures.
-- SQL Server data connectivity.
-- Interactive slicers and visualizations.
-
-## Repository Structure
+## Solution architecture
 
 ```text
-RIL-360-Sales-Analytics/
-|
-|-- README.md
-|-- .gitignore
-|
-|-- 01_Documentation/
-|   |-- Architecture.md
-|   |-- Data_Sources_and_Licensing.md
-|   |-- Dashboard_Guide.md
-|   |-- Methodology.md
-|   |-- Reproduction_Guide.md
-|
-|-- 04_SQL/
-|   |-- 01_Architecture/
-|
-|-- 05_Previews/
-|   |-- README.md
-|   |-- Seven dashboard screenshots
-|
-|-- 06_Python/
-    |-- 03_Staging_Load/
-        |-- 01_test_ril360_connection_v2.py
-        |-- ril360_loader_config.py
-        |-- RIL_360_Phase4_2_requirements.txt
+Company disclosures and other reviewed source material
+                         |
+                         v
+          Source review and data preparation
+                         |
+                         v
+                Python workflows
+                         |
+                         v
+                  SQL Server
+             +-----------+-----------+
+             |           |           |
+            stg         dw          mart
+             |           |           |
+             +-----------+-----------+
+                         |
+                         v
+              Power BI semantic model
+                         |
+                         v
+                 DAX and visuals
+                         |
+                         v
+             Business analysis and QA
 ```
 
-The repository contains selected reviewed code, documentation, and dashboard screenshots. It is not a complete one-command deployment package.
+The complete original working environment is maintained separately from this public repository. The public repository is a selected portfolio release, not a complete one-command reproduction package.
 
-## Data Quality and Responsible Publication
+## Repository contents
 
-Data preparation and validation are important parts of this project.
+- `01_Documentation/` — architecture, methodology, source provenance, dashboard guide, and reproduction notes.
+- `04_SQL/` — selected SQL architecture/schema material.
+- `06_Python/` — reviewed Python connectivity utilities and configuration template.
+- `05_Previews/` — currently no original-data screenshots are included; approved visuals may be added after review.
 
-The analytical workflow considers:
-- Source identification and traceability.
-- Date and record-count validation.
-- Data types and key consistency.
-- Reported versus calculated returns.
-- Relationships between fact and dimension tables.
-- Clear documentation of assumptions and limitations.
+## Project documentation
 
-Raw and validated research datasets, populated database exports, private backups, and unapproved third-party assets are excluded from the public repository.
-
-Public accessibility of a dataset does not automatically grant permission to redistribute it. The project documentation records the source and publication-review status.
-
-See [Data Sources and Licensing](01_Documentation/Data_Sources_and_Licensing.md).
-
-## Local Setup
-
-### Requirements
-
-- Windows.
-- Microsoft SQL Server.
-- Microsoft ODBC Driver 17 or 18.
-- Python 3.
-- Git.
-- Power BI Desktop.
-
-### 1. Clone the repository
-
-```powershell
-git clone https://github.com/SiddarthThota/RIL-360-Sales-Analytics.git
-Set-Location RIL-360-Sales-Analytics
-```
-
-### 2. Install Python dependencies
-
-```powershell
-python -m pip install -r .\06_Python\03_Staging_Load\RIL_360_Phase4_2_requirements.txt
-```
-
-### 3. Configure the SQL Server connection
-
-```powershell
-$env:RIL360_SQL_SERVER = "localhost"
-$env:RIL360_DATABASE = "RIL360"
-```
-
-Change these values to match your local SQL Server instance and database.
-
-### 4. Run the connection test
-
-```powershell
-python .\06_Python\03_Staging_Load\01_test_ril360_connection_v2.py
-```
-
-The included test checks SQL Server connectivity and performs a read-only query.
-
-### Important Limitations
-
-- The included SQL scripts are selected architecture and schema components, not a complete populated database installation.
-- The public repository does not contain every data-loading script or reporting view.
-- The Python configuration is a safe template; the complete private data-loader implementation is not included.
-- Reproducing the original research analysis requires authorized source data and the corresponding development workflow.
-- Review SQL scripts before executing them against any database.
-
-## Project Documentation
-
-- [Architecture](01_Documentation/Architecture.md)
-- [Data Sources and Licensing](01_Documentation/Data_Sources_and_Licensing.md)
+- [Solution Architecture](01_Documentation/Architecture.md)
 - [Dashboard Guide](01_Documentation/Dashboard_Guide.md)
-- [Methodology](01_Documentation/Methodology.md)
-- [Reproduction Guide](01_Documentation/Reproduction_Guide.md)
-- [Dashboard Preview Screenshots](05_Previews/README.md)
+- [Analytical Methodology](01_Documentation/Methodology.md)
+- [Data Sources and Licensing](01_Documentation/Data_Sources_and_Licensing.md)
+- [Reproduction and Setup Guide](01_Documentation/Reproduction_Guide.md)
+- [Dashboard Preview Status](05_Previews/README.md)
+
+## Data provenance, licensing, and publication boundary
+
+The original analytical work used company disclosures and third-party market-data references. Source access, attribution, and redistribution are separate questions. Public availability does not automatically grant permission to redistribute raw data, derived datasets, screenshots, or interactive representations.
+
+Some third-party market-data permissions and asset redistribution rights remain unconfirmed. Therefore:
+- Original source files, populated database exports, and raw or validated datasets are not included.
+- Original-data screenshots and detailed derived outputs are not published until the applicable terms are reviewed.
+- No credentials, connection secrets, local machine paths, or private backups belong in this repository.
+- The repository does not claim that all original source data is cleared for public redistribution.
+
+See [Data Sources, Provenance, and Licensing](01_Documentation/Data_Sources_and_Licensing.md).
+
+## Local setup and limitations
+
+The repository includes selected SQL architecture and a Python SQL Server connectivity test. It does not include the complete source datasets, populated database, full ETL implementation, all reporting views, or the complete Power BI project.
+
+A clone alone will not reproduce the original report. Reproduction requires access to the original project artifacts and source material that the user is authorized to use.
+
+Before running any SQL script, inspect its contents and use an isolated development database with appropriate backups.
+
+## Project status
+
+The original project is undergoing analytical and technical validation. Current work includes:
+- Reviewing SQL object definitions and data grains.
+- Validating KPI and annual financial extracts.
+- Checking financial ratios against underlying values.
+- Reviewing detailed financial statement lines.
+- Reconciling model definitions and earlier documentation claims.
+- Reviewing source permissions and public-release eligibility.
+
+The report's seven-page structure is confirmed from the project definition; full visual, DAX, relationship, and source validation remains in progress.
 
 ## Disclaimer
 
-RIL 360 is an independent educational and portfolio project. It is not affiliated with or endorsed by Reliance Industries Limited.
-
-Synthetic demonstration values are not actual company results. This project is not investment research or a recommendation to buy or sell securities.
-
----
-
-<p align="center">
-<sub>RIL 360 · Independent Sales & Financial Analytics Portfolio Project</sub>
-</p>
+RIL 360 is an independent educational and portfolio project. It is not affiliated with, endorsed by, or sponsored by Reliance Industries Limited. Company names and marks belong to their respective owners. This project is not investment research and does not constitute a recommendation to buy or sell securities.

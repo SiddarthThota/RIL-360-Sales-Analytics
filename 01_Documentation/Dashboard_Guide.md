@@ -1,52 +1,47 @@
 # RIL 360 — Power BI Dashboard Guide
 
-## Report status
+## Report identity and status
 
-The seven-page Power BI report has been developed and validated locally in Power BI Desktop.
+The primary report described here is the **original RIL 360 Power BI report**, not the separate synthetic demonstration.
 
-A separate synthetic demonstration environment has also been created and connected to SQL Server. The report successfully displays sample financial and analytical visuals using independently generated illustrative data.
+The original report definition contains seven pages. The report has been developed in Power BI Desktop. The current work is validating its data, measures, relationships, and visual interpretations before any public screenshots or interactive publication are considered final.
 
-**Important:** Synthetic demonstration values are not actual Reliance Industries results. The original analytical project and its source data remain separate.
-
-The report is not yet published as a public Power BI Service report. Public release remains subject to semantic-model, data-exposure, source-licensing, and visual-resource reviews.
+A seven-page definition confirms report structure; it does not by itself prove that every visual is correct or that all source data is approved for public display.
 
 ## Report pages
 
 | Page | Analytical purpose |
 |---|---|
-| Executive Overview | High-level company performance |
-| Annual Financial Performance | Long-term financial trends |
+| Executive Overview | High-level financial and operating context |
+| Annual Financial Performance | Annual financial trends and comparisons |
+| Stock Market Performance | Share-price history and benchmark context |
 | Quarterly Performance & Segment Analysis | Quarterly results and segment movement |
 | Business KPI Deep Dive | Operating indicators across business groups |
-| Stock Market Performance | Share-price history and market context |
 | Valuation & Earnings Events | Valuation measures and event context |
 | Data Quality & Methodology | Validation status, source context, and definitions |
 
-## Technical implementation
+## Static model inventory
 
-- Power BI report with seven pages.
-- SQL Server analytical database connection.
-- 19 model tables.
-- 38 model relationships.
-- 27 DAX measures.
-- Power Query data connectivity and transformations.
-- Separate synthetic SQL database for public demonstration testing.
+The latest static TMDL inspection identified:
+- 19 model table definitions.
+- 35 relationship definitions.
+- 24 DAX measure declarations, including two debug measures.
 
-## Public access checklist
+These counts should be reconciled with runtime Power BI metadata and earlier project documentation before being used as final performance claims.
 
-Before publishing the report:
+## Validation checklist
 
-- Verify redistribution rights for every source and derived dataset.
-- Ensure synthetic demonstration data is clearly labelled on relevant report pages.
-- Inspect all model tables and columns, including hidden fields.
-- Review measures, drill-through pages, tooltips, filters, and export behaviour.
-- Remove local paths, credentials, and machine-specific connection settings.
-- Confirm theme and visual-resource redistribution rights.
-- Review Power BI tenant permissions and publication method.
-- Test the published report as an anonymous viewer, if applicable.
+Before describing the report as fully validated:
+- Reconcile model table, relationship, and measure counts.
+- Test each relationship's cardinality, active state, and filter direction against the intended data grain.
+- Test measures under relevant date, business, segment, and metric filters.
+- Check metric units and aggregation rules, especially point-in-time versus flow measures.
+- Review latest-period logic and hard-coded fiscal-year references.
+- Reconcile report visuals with SQL query results.
+- Review source lineage and missing/not-disclosed observations.
+- Inspect tooltips, drill-through, filters, export behaviour, and hidden model fields.
+- Review screenshots for source restrictions and sensitive information.
 
-## Publication policy
+## Public access policy
 
-The original analytical report and its underlying source data must not be exposed through an unrestricted public link without completing the necessary reviews.
-
-Screenshots and public demonstration resources will be added only after visual review and publication approval.
+No unrestricted public interactive report or original-data screenshots should be published until source permissions, derived-output rights, semantic-model exposure, and visual-resource rights have been reviewed. Hiding fields in Power BI is not a data-security control.

@@ -35,7 +35,7 @@ The original Power BI report definition contains seven pages:
 
 The latest static TMDL inspection identified:
 - 19 semantic-model table definitions (9 `dw` tables and 10 `mart` tables).
-- 35 relationship definitions in the inspected TMDL file.
+- 38 relationship definitions in the inspected TMDL file.
 - 24 DAX measure declarations, including two debug measures.
 - Seven report page definitions.
 
@@ -100,7 +100,8 @@ The complete original working environment is maintained separately from this pub
 - `01_Documentation/` — architecture, methodology, source provenance, dashboard guide, and reproduction notes.
 - `04_SQL/` — selected SQL architecture/schema material.
 - `06_Python/` — reviewed Python connectivity utilities and configuration template.
-- `05_Previews/` — currently no original-data screenshots are included; approved visuals may be added after review.
+- `05_Previews/` - preview publication notes and guidance.
+- `07_Dashboard_Previews/` - seven original Power BI dashboard page screenshots.
 
 ## Project documentation
 
@@ -110,6 +111,7 @@ The complete original working environment is maintained separately from this pub
 - [Data Sources and Licensing](01_Documentation/Data_Sources_and_Licensing.md)
 - [Reproduction and Setup Guide](01_Documentation/Reproduction_Guide.md)
 - [Dashboard Preview Status](05_Previews/README.md)
+- [Seven-Page Dashboard Gallery](07_Dashboard_Previews/README.md)
 
 ## Data provenance, licensing, and publication boundary
 
@@ -117,7 +119,7 @@ The original analytical work used company disclosures and third-party market-dat
 
 Some third-party market-data permissions and asset redistribution rights remain unconfirmed. Therefore:
 - Original source files, populated database exports, and raw or validated datasets are not included.
-- Original-data screenshots and detailed derived outputs are not published until the applicable terms are reviewed.
+- Seven original-data dashboard screenshots are currently visible in `07_Dashboard_Previews`; third-party redistribution rights remain unconfirmed.
 - No credentials, connection secrets, local machine paths, or private backups belong in this repository.
 - The repository does not claim that all original source data is cleared for public redistribution.
 

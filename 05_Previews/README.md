@@ -4,7 +4,7 @@
 
 The previous screenshots in this folder represented a separate synthetic demonstration. They must not be presented as screenshots of the original Reliance analytical report.
 
-As part of the repository restructure, synthetic-demo screenshots are being removed from the primary public preview area. No original-data screenshots are included at this stage.
+As part of the repository restructure, synthetic-demo screenshots are being removed from the primary public preview area. The seven original-data dashboard screenshots are published separately in `07_Dashboard_Previews`; third-party redistribution rights remain unconfirmed.
 
 ## Future preview policy
 

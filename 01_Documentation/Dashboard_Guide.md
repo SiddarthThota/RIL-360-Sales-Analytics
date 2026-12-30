@@ -24,7 +24,7 @@ A seven-page definition confirms report structure; it does not by itself prove t
 
 The latest static TMDL inspection identified:
 - 19 model table definitions.
-- 35 relationship definitions.
+- 38 relationship definitions.
 - 24 DAX measure declarations, including two debug measures.
 
 These counts should be reconciled with runtime Power BI metadata and earlier project documentation before being used as final performance claims.

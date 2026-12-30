@@ -19,7 +19,7 @@ The latest static inspection of the original TMDL definition identified 19 model
 - 9 `dw` tables.
 - 10 `mart` tables.
 
-The same inspection identified 35 relationship definitions and 24 DAX measure declarations, including two debug measures. These are counts of definitions in the inspected files, not a statement that every relationship or measure has passed runtime validation. Older draft documentation contains different counts and must be reconciled before reuse.
+The same inspection identified 38 relationship definitions and 24 DAX measure declarations, including two debug measures. These are counts of definitions in the inspected files, not a statement that every relationship or measure has passed runtime validation. Older draft documentation contains different counts and must be reconciled before reuse.
 
 ## Public-release boundary
 
